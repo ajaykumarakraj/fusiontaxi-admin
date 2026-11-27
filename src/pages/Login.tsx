@@ -4,7 +4,7 @@ import { useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const Login = () => {
-  const { login, user, loading } = useAuth();
+  const { login, user } = useAuth();
   const navigate = useNavigate();
 
   const [phone, setPhone] = useState("");
@@ -13,13 +13,13 @@ const Login = () => {
   const [submitting, setSubmitting] = useState(false);
 
   // Check Authentication
-  if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="text-gray-500">Checking authentication...</p>
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="flex min-h-screen items-center justify-center">
+  //       <p className="text-gray-500">Checking authentication...</p>
+  //     </div>
+  //   );
+  // }
 
   // Already Logged In
   if (user) {
@@ -66,7 +66,7 @@ const Login = () => {
 
           {/* Phone */}
           <div>
-            <label className="mb-2 block text-sm font-medium">
+            <label className="mb-2 block text-sm font-medium text-black">
               Phone Number
             </label>
 
@@ -83,7 +83,7 @@ const Login = () => {
 
           {/* Password */}
           <div>
-            <label className="mb-2 block text-sm font-medium">
+            <label className="mb-2 block text-sm font-medium text-black">
               Password
             </label>
 

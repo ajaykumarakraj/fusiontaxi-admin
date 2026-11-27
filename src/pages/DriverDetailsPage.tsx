@@ -47,14 +47,40 @@ interface Driver {
   last_login_at: string | null
   documents: DriverDocument[]
 }
+interface Statistics {
+  // statistics :string
+  published_rides:number
+  upcoming_rides:number
+  today_rides:number
+ completed_rides:number
+ cancelled_rides:number
+ total_rides:number
 
+}
 export function DriverDetailsPage() {
   const { id } = useParams()
   const navigate = useNavigate()
 
   const [driver, setDriver] = useState<Driver | null>(null)
   const [loading, setLoading] = useState(true)
+  const [statistics,setStatistics]=useState<Statistics | null>()
   const [error, setError] = useState('')
+console.log(statistics)
+useEffect(()=>{
+  getstatistics()
+},[])
+
+const getstatistics=async()=>{
+ try {
+   const response=await api.get(`admin/drivers/${id}/statistics`)
+   console.log("getstatistics",response.data.data.statistics)
+   setStatistics(response.data.data.statistics)
+ } catch (error) {
+  console.log(error)
+ }
+}
+
+
 
   useEffect(() => {
     const getDriverDetails = async () => {
@@ -212,12 +238,30 @@ console.log(result)
                 {driver.user_type}
               </span>
 
-              <span className="rounded-full bg-purple-500/15 px-3 py-1 text-xs text-purple-400">
-                {driver.role}
-              </span>
+             
 
               <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs text-emerald-400">
                 KYC: {driver.kyc_status}
+              </span>
+
+ <span className="rounded-full bg-purple-500/15 px-3 py-1 text-xs text-purple-400">
+               Published Rides: {statistics?.published_rides}
+              </span>
+ <span className="rounded-full bg-purple-500/15 px-3 py-1 text-xs text-purple-400">
+               Total Rides: {statistics?.total_rides}
+              </span>
+
+ <span className="rounded-full bg-purple-500/15 px-3 py-1 text-xs text-purple-400">
+               Completed Rides: {statistics?.completed_rides}
+              </span>
+               <span className="rounded-full bg-purple-500/15 px-3 py-1 text-xs text-purple-400">
+               Today Rides: {statistics?.today_rides}
+              </span>
+               <span className="rounded-full bg-purple-500/15 px-3 py-1 text-xs text-purple-400">
+               Upcoming Rides: {statistics?.upcoming_rides}
+              </span>
+               <span className="rounded-full bg-purple-500/15 px-3 py-1 text-xs text-purple-400">
+               Cancelled Rides: {statistics?.cancelled_rides}
               </span>
             </div>
           </div>
@@ -231,12 +275,23 @@ console.log(result)
             <div className="rounded-lg bg-blue-500/15 p-3 text-blue-400">
               <Car className="h-5 w-5" />
             </div>
-            <div>
-              <p className="text-xs text-zinc-500">Total Driver Rides</p>
-              <h3 className="text-2xl font-bold text-white">
-                {driver.rides_as_driver_count ?? 0}
-              </h3>
-            </div>
+           <div>
+  
+
+  <h3 className="  text-white">
+   Total Driver Rides : {driver.rides_as_driver_count ?? 0}
+  </h3>
+
+
+</div>
+  <button
+    onClick={() =>
+      navigate(`/driver-rides/${driver.id}`)
+    }
+    className="mt-2 rounded-md bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-600"
+  >
+    View Details
+  </button>
           </div>
         </div>
 

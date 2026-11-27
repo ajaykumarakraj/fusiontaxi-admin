@@ -16,6 +16,7 @@ import { ReportsPage } from "./pages/ReportsPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import Login from "./pages/Login";
 import { DriverDetailsPage } from "./pages/DriverDetailsPage";
+import DriverRides from "./pages/DriverRides";
 
 export default function App() {
   return (
@@ -43,6 +44,7 @@ export default function App() {
               <Route path="payments" element={<PaymentsPage />} />
               <Route path="reports" element={<ReportsPage />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="driver-rides/:id" element={<DriverRides/>}/>
             </Route>
           </Route>
 
