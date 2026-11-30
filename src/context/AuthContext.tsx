@@ -58,10 +58,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // Logout
-  const logout = async () => {
-    Cookies.remove("user");
-    setUser(null);
-  };
+ const logout = async () => {
+    try {
+      await api.post('/auth/logout')
+    } catch (error) {
+      console.error('Logout API Error:', error)
+    } finally {
+      Cookies.remove('user')
+      Cookies.remove('token')
+
+      localStorage.removeItem('user')
+      localStorage.removeItem('token')
+
+      setUser(null)
+    }
+  }
 
   return (
     <AuthContext.Provider

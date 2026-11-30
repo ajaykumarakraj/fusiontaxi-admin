@@ -41,10 +41,10 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
           <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent" />
         </button>
         <div className="flex items-center gap-3 border-l border-border-subtle pl-3">
-          <div className="hidden text-right sm:block">
+          {/* <div className="hidden text-right sm:block">
             <p className="text-sm font-medium text-white">Sarah Admin</p>
             <p className="text-xs text-zinc-500">Super Admin</p>
-          </div>
+          </div> */}
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-accent to-amber-600 text-sm font-semibold text-black">
             SA
           </div>

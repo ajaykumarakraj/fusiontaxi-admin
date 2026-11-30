@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Download, Plus, MoreHorizontal } from "lucide-react";
 import { PageHeader } from "../components/ui/PageHeader";
 import { SearchInput } from "../components/ui/SearchInput";
-import { StatusBadge } from "../components/ui/StatusBadge";
+// import { StatusBadge } from "../components/ui/StatusBadge";
 import api from "../api/BaseUlr";
 
 interface User {
@@ -203,11 +203,11 @@ export function UsersPage() {
                     </td>
 
                     <td className="px-5 py-4">
-                      {user.status ? (
-                        <StatusBadge status={user.status} />
+                      {/* {user.status ? (
+                        // <StatusBadge status={user.status} />
                       ) : (
                         <span className="text-zinc-500">-</span>
-                      )}
+                      )} */}
                     </td>
 
                     <td className="px-5 py-4 text-zinc-500">

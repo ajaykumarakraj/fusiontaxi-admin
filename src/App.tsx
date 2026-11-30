@@ -9,15 +9,15 @@ import { Dashboard } from "./pages/Dashboard";
 import { UsersPage } from "./pages/UsersPage";
 import { DriversPage } from "./pages/DriversPage";
 import { PassengersPage } from "./pages/PassengersPage";
-import { RidesPage } from "./pages/RidesPage";
-import { TrackingPage } from "./pages/TrackingPage";
-import { PaymentsPage } from "./pages/PaymentsPage";
-import { ReportsPage } from "./pages/ReportsPage";
-import { SettingsPage } from "./pages/SettingsPage";
+// import { RidesPage } from "./pages/RidesPage";
+// import { TrackingPage } from "./pages/TrackingPage";
+// import { PaymentsPage } from "./pages/PaymentsPage";
+// import { ReportsPage } from "./pages/ReportsPage";
+// import { SettingsPage } from "./pages/SettingsPage";
 import Login from "./pages/Login";
 import { DriverDetailsPage } from "./pages/DriverDetailsPage";
 import DriverRides from "./pages/DriverRides";
-
+import { PassengersDetailsPage } from "./pages/PassengersDetailsPage";
 export default function App() {
   return (
     <BrowserRouter
@@ -39,11 +39,12 @@ export default function App() {
               <Route path="drivers" element={<DriversPage />} />
               <Route path="drivers/:id" element={<DriverDetailsPage />} />
               <Route path="passengers" element={<PassengersPage />} />
-              <Route path="rides" element={<RidesPage />} />
-              <Route path="tracking" element={<TrackingPage />} />
-              <Route path="payments" element={<PaymentsPage />} />
-              <Route path="reports" element={<ReportsPage />} />
-              <Route path="settings" element={<SettingsPage />} />
+                <Route path="passengers/:id" element={<PassengersDetailsPage />} />
+              {/* <Route path="rides" element={<RidesPage />} /> */}
+              {/* <Route path="tracking" element={<TrackingPage />} /> */}
+              {/* <Route path="payments" element={<PaymentsPage />} /> */}
+              {/* <Route path="reports" element={<ReportsPage />} /> */}
+              {/* <Route path="settings" element={<SettingsPage />} /> */}
               <Route path="driver-rides/:id" element={<DriverRides/>}/>
             </Route>
           </Route>

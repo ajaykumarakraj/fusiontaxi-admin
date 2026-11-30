@@ -254,11 +254,11 @@ console.log(res,"api response")
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-700 text-sm font-semibold text-zinc-300">
-                      {(driver.name || 'D')
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')
-                        .slice(0, 2)}
+                   <img
+  src={driver.profile_photo}
+  alt="Driver Profile"
+  className="w-full h-full object-cover rounded-[15px]"
+/>
                     </div>
 
                     <div>
@@ -294,7 +294,9 @@ console.log(res,"api response")
                   <span className="text-xs text-zinc-500">
                     Driver ID: #{driver.id}
                   </span>
-
+  <span className="text-xs text-zinc-500">
+                    KYC Status: {driver.kyc_status}
+                  </span>
                   <span  onClick={() => openDriverDetails(driver.id)} className="cursor-pointer inline-flex items-center gap-1 text-sm font-medium text-accent">
                     <Eye className="h-4 w-4" />
                     View Details
